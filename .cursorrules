@@ -1,0 +1,46 @@
+# Priority Definition Agent — Cursor Rules
+# ==========================================
+# These rules configure Cursor AI to work in harmony with this agent.
+
+## Project Context
+This project is the Priority Definition Agent (PDA) — an AI-native tool
+that converts vague goals into structured, prioritized JSON task trees.
+
+## Coding Standards
+- Language: Python 3.11+
+- Style: PEP 8, max line length 100
+- All functions must have docstrings
+- Type hints required on all function signatures
+
+## Agent Architecture Principles
+- The agent ALWAYS returns JSON — never prose
+- Scoring is deterministic given the same JSON output
+- Never hardcode API keys — use os.environ only
+- All new agent variants must implement the same output schema
+
+## Cursor AI Behaviour
+When editing agent/priority_agent.py:
+- Preserve the SYSTEM_PROMPT structure — changes must keep JSON-only output constraint
+- New features go in agent/extensions/ directory
+- Tests go in tests/ directory
+
+When editing benchmarks/:
+- Metric weights must always sum to 1.0
+- New dimensions require a corresponding scorer function and weight entry
+- Never delete existing benchmark goals — append only
+
+## File Structure
+agent/           → core agent logic
+benchmarks/      → scoring + comparison runners
+docs/            → documentation
+tests/           → unit tests
+.cursor/         → cursor configuration
+.env.example     → environment variable template
+
+## Environment Variables Required
+ANTHROPIC_API_KEY=your_key_here
+
+## Forbidden Patterns
+- No hardcoded credentials anywhere
+- No print statements in library code (use logging)
+- No synchronous blocking in async contexts
